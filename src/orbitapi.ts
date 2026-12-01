@@ -566,7 +566,7 @@ export class WebSocketProxy {
 				case ws.OPEN:
 					return this.rws;
 				case ws.CLOSING:
-					this.rws.reconnect();
+					//this.rws.reconnect(); //try see if this removes Error: WebSocket was closed before the connection was established
 					return this.rws;
 				case ws.CLOSED:
 					this.rws.reconnect();
