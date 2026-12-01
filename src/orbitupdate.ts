@@ -85,8 +85,12 @@ export default class Orbit {
 									}
 									if (this.platform.activeZone[jsonBody.device_id]) {
 										activeService = valveAccessory.getServiceById(this.Service.Valve, this.platform.activeZone[jsonBody.device_id]);
-										activeService.getCharacteristic(this.Characteristic.Active).updateValue(this.Characteristic.Active.INACTIVE);
-										activeService.getCharacteristic(this.Characteristic.InUse).updateValue(this.Characteristic.InUse.NOT_IN_USE);
+										if (activeService) { //debug
+											activeService.getCharacteristic(this.Characteristic.Active).updateValue(this.Characteristic.Active.INACTIVE);
+											activeService.getCharacteristic(this.Characteristic.InUse).updateValue(this.Characteristic.InUse.NOT_IN_USE);
+										} else { //debug
+											this.log.warn(jsonBody);
+										}
 										this.platform.activeZone[jsonBody.device_id] = false;
 										if (jsonBody.source != 'local') {
 											if (this.platform.activeProgram) {

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { PlatformAccessory, Service, Characteristic } from 'homebridge';
-import pkg from 'homebridge-orbit-irrigation/package.json' with { type: 'json' };
+import { PLUGIN_VERSION } from '../settings.js';
 import OrbitPlatform from '../orbitplatform.js';
 
 export default class bridge {
@@ -30,7 +30,7 @@ export default class bridge {
 			.setCharacteristic(this.Characteristic.Identify, true)
 			.setCharacteristic(this.Characteristic.FirmwareRevision, device.firmware_version || 'unknown')
 			.setCharacteristic(this.Characteristic.HardwareRevision, device.hardware_version || 'unknown')
-			.setCharacteristic(this.Characteristic.SoftwareRevision, pkg.version);
+			.setCharacteristic(this.Characteristic.SoftwareRevision, PLUGIN_VERSION);
 		return platformAccessory;
 	}
 

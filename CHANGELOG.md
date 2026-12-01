@@ -1,5 +1,13 @@
 # Changes
 
+## 1.3.3
+Fix
+-  fix Homebridge characteristic warning
+-  code cleanup
+-  Added suppport for node.js v26.
+-  Removed support for node.js v20.
+
+
 ## 1.3.2
 fix
 -  fixed but when updating irrigation

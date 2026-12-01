@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { PlatformAccessory, Service, Characteristic } from 'homebridge';
-import pkg from 'homebridge-orbit-irrigation/package.json' with { type: 'json' };
+import { PLUGIN_VERSION } from '../settings.js';
 import OrbitAPI from '../orbitapi.js';
 import OrbitPlatform from '../orbitplatform.js';
 
@@ -31,7 +31,7 @@ export default class sensor {
 			.setCharacteristic(this.Characteristic.Identify, true)
 			.setCharacteristic(this.Characteristic.FirmwareRevision, device.firmware_version || 'unknown')
 			.setCharacteristic(this.Characteristic.HardwareRevision, device.hardware_version || 'unknown')
-			.setCharacteristic(this.Characteristic.SoftwareRevision, pkg.version);
+			.setCharacteristic(this.Characteristic.SoftwareRevision, PLUGIN_VERSION);
 		platformAccessory.getService(this.Service.AccessoryInformation)!.getCharacteristic(this.Characteristic.Identify)
 			//.onSet(this.setIdentify.bind(this, device));  //homebridge warning, need to use old method
 			.on('set', () => {
@@ -152,7 +152,7 @@ export default class sensor {
 			batteryStatus.setCharacteristic(this.Characteristic.StatusLowBattery, this.Characteristic.StatusLowBattery.BATTERY_LEVEL_LOW);
 			currentValue = this.platform.Characteristic.StatusLowBattery.BATTERY_LEVEL_LOW;
 		}
-		this.updateStatus(batteryStatus)
+		this.updateStatus(batteryStatus);
 		return currentValue;
 	}
 
